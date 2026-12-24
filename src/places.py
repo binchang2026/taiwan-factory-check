@@ -28,6 +28,8 @@ for line in _D.split('\n'):
     c, *ds = line.split(' ')
     for d in ds:
         z, e = re.match('([一-鿿]+)(.+)', d).groups(); DIST[c + z] = e.replace('_', ' ') + (' Dist.' if e in ('East', 'North', 'South', 'West', 'Central', 'West_Central') else '')
+for k in DIST:
+    if DIST[k] == CITY[k[:3]][0]: DIST[k] += ' City' if k.endswith('市') else ' Dist.'
 # 3 碼產品：(導覽短名, 全名, 檔名, 組)；組 0 金屬 1 機械 2 車與運動 3 電 4 材料與生活；None＝只在查詢結果用
 G = [('Metal', '#8F1D12'), ('Machines', '#0E4C75'), ('Wheels, sport', '#0B6B4B'), ('Electric', '#6B4A00'), ('Goods', '#5A2D7A')]
 PROD = {'259': ('Screws', 'Screws, springs and metal goods', 'screws-metal-goods', 0), '251': ('Tools', 'Hand tools, cutting tools and molds', 'tools-molds', 0), '254': ('Plating', 'Forging, heat treatment and plating', 'forging-plating', 0), '252': ('Frames', 'Metal structures and building parts', 'metal-structures', 0), '253': ('Tanks', 'Metal tanks and containers', 'metal-containers', 0), '241': ('Steel', 'Steel', 'steel', 0), '242': ('Alu', 'Aluminium', 'aluminium', 0), '243': ('Copper', 'Copper', 'copper', 0),
