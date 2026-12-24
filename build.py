@@ -46,7 +46,7 @@ def parse(t):
     return out, len(rows) - 1, miss
 
 VER = hashlib.sha1(b''.join(open(f'src/{f}', 'rb').read() for f in ('style.css', 'app.js'))).hexdigest()[:8]; CI = {c: i for i, c in enumerate(CITY)}; CN = lambda c: CITY[c][0]
-LONG = {'Hsinchu Co.': 'Hsinchu County', 'Chiayi Co.': 'Chiayi County'}; CL = lambda c: LONG.get(CN(c), CN(c))
+LONG = {'Hsinchu Co.': 'Hsinchu County', 'Chiayi Co.': 'Chiayi County', 'Hsinchu': 'Hsinchu City', 'Chiayi': 'Chiayi City', 'Matsu': 'Matsu (Lienchiang)'}; CL = lambda c: LONG.get(CN(c), CN(c))
 STEPS = [('Tax ID', 'Ask for the 8-digit tax ID', 'Every registered company in Taiwan has one, called a Unified Business Number. Ask for it with the full Chinese company name. A supplier who won’t share it is a reason to stop.', 'Check a tax ID', './'),
  ('Company', 'Open the official company record', 'The Ministry of Economic Affairs shows status, capital, address and directors, with an English page. The status should read “approved”.', 'Official search', 'https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do?fhl=en'),
  ('Factory', 'Look for a registered factory', 'Type the tax ID on our home page. If no factory comes up, ask who makes your goods, then check that company’s tax ID as well.', 'Look it up', './'),
@@ -129,7 +129,7 @@ def page(x, a, pv, nx):
     bars = ''.join(f'<li><button type="button" data-c="{CI[c]}"><span>{E(d)}, {CN(c)}</span><b>{N(q)}</b><i style="width:{max(3, round(100 * q / m))}%"></i></button></li>' for (c, d), q in t8)
     tiles = ''.join(f'<button type="button" data-c="{CI[c]}" style="grid-area:{r + 1}/{q + 1};--o:{round(100 * (cc.get(c, 0) / mx) ** .5) if cc.get(c, 0) else 0}%"{" class=on" if c == city else ""}{" data-w" if cc.get(c, 0) / mx > .2 else ""}><span>{nm}</span><b>{N(cc.get(c, 0))}</b></button>' for c, (nm, q, r) in CITY.items())
     P = lambda k, d: (PROD[k][2] if k else 'how-to-check') + '.html'
-    return shell(x, title, desc, path, ld, f'''<body class="lst" data-v="4"><header class="z1"><a class="bk" href="./">← Home</a><h1><b>{N(n)}</b> factories in Taiwan {vb} {E(low)}</h1></header>{outline(k)}{TABS('Districts', 'Map', 'City')}
+    return shell(x, title, desc, path, ld, f'''<body class="lst" data-v="4"><header class="z1"><a class="bk" href="./">← Home</a><h1><b>{N(n)}</b> <span class="lg">factories in Taiwan {vb}</span><span class="sh">factories,</span> {E(low)}</h1></header>{outline(k)}{TABS('Districts', 'Map', 'City')}
 <section class="z3"><h2>Biggest districts</h2><ol class="fl">{bars}</ol></section><section class="z4" id="box"><div class="bar"><h2>Registered factories by city</h2><span data-b="FS"></span></div><div class="mp">{tiles}</div></section>
 <section class="z5"><div id="cd"><h2>{top[0]}</h2><p class="bg"><b>{N(top[1])}</b> <span>{top[2]}% of Taiwan</span></p><p class="nw">{N(top[3])} registered in the last 12 months</p><ol class="ds">{"".join(f"<li><span>{E(d)}</span><b>{N(q)}</b></li>" for d, q in top[4])}</ol></div><div class="cta"><p>Found a supplier here?</p><a class="go" href="./"><span>Check its tax ID</span><span>→</span></a><a class="g3" href="{GIG}" rel="noopener">Ask me to visit the factory</a></div></section>{z6(x, P(pv, 0), P(nx, 1))}''') + tail(x, f';window.PD={json.dumps({"t": full, "n": n, "d": list(D.values())}, ensure_ascii=False)}')
 
