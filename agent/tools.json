@@ -704,6 +704,332 @@
     "only_with_factory": true,
     "limit": 3
    }
+  },
+  {
+   "name": "check_price",
+   "title": "Is this price per kilo normal?",
+   "description": "Give a quote per kilo and the product. Compares it with what the EU pays for the same product group from that country, month by month over the last 12 months, and with China and the other countries. Use it before a price is accepted or argued about.",
+   "limits": "The comparison is an average over a whole four-digit HS group at the EU border, freight and insurance included. One screw can cost ten times another, so an odd price is a question to ask, not proof.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "product": {
+      "type": "string",
+      "description": "Product in English, for example \"screws\", or a four-digit HS code such as \"7318\"",
+      "minLength": 2,
+      "maxLength": 80
+     },
+     "price_per_kg": {
+      "type": "number",
+      "description": "The quote, per kilo. For a price per piece, divide it by the weight of one piece in kilos",
+      "minimum": 0.01,
+      "maximum": 100000
+     },
+     "currency": {
+      "type": "string",
+      "enum": [
+       "EUR",
+       "USD",
+       "TWD"
+      ],
+      "description": "Currency of the quote"
+     },
+     "from": {
+      "type": "string",
+      "enum": [
+       "TW",
+       "CN",
+       "VN",
+       "IN",
+       "TR",
+       "TH",
+       "JP",
+       "KR"
+      ],
+      "description": "Country the goods come from. Left out: TW"
+     }
+    },
+    "required": [
+     "product",
+     "price_per_kg",
+     "currency"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "product": {
+      "type": "object",
+      "properties": {
+       "hs4": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "hs4",
+       "name"
+      ]
+     },
+     "quote_eur_per_kg": {
+      "type": "number"
+     },
+     "rate_used": {
+      "type": "number"
+     },
+     "from": {
+      "type": "string"
+     },
+     "average_eur_per_kg": {
+      "type": "number"
+     },
+     "lowest_month": {
+      "type": "number"
+     },
+     "highest_month": {
+      "type": "number"
+     },
+     "difference_percent": {
+      "type": "number"
+     },
+     "verdict": {
+      "type": "string",
+      "enum": [
+       "inside_the_monthly_range",
+       "below_the_monthly_range",
+       "above_the_monthly_range"
+      ]
+     },
+     "other_countries": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "type": "string"
+        },
+        "eur_per_kg": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "from",
+        "eur_per_kg"
+       ]
+      }
+     },
+     "next_steps": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "note": {
+      "type": "string"
+     },
+     "page_for_people": {
+      "type": "string"
+     },
+     "source": {
+      "type": "object",
+      "properties": {
+       "updated": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string"
+       },
+       "license": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "updated",
+       "url",
+       "license"
+      ]
+     }
+    },
+    "required": [
+     "product",
+     "quote_eur_per_kg",
+     "rate_used",
+     "from",
+     "average_eur_per_kg",
+     "lowest_month",
+     "highest_month",
+     "difference_percent",
+     "verdict",
+     "other_countries",
+     "next_steps",
+     "page_for_people",
+     "source"
+    ]
+   },
+   "example_input": {
+    "product": "screws",
+    "price_per_kg": 2.4,
+    "currency": "USD",
+    "from": "TW"
+   }
+  },
+  {
+   "name": "eu_carbon_cost",
+   "title": "EU carbon cost (CBAM) of steel and aluminium parts",
+   "description": "What CBAM adds to a shipment to the EU when the factory gives no emissions of its own and the official default values are used. Screws, nuts, washers, pipe fittings, other steel articles, aluminium articles, from Taiwan, Vietnam, India or China.",
+   "limits": "Default values only. Real figures from the factory are usually lower, so ask for them. Later years use today's certificate price. Stainless steel screws are not covered. Not customs advice.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "cn_code": {
+      "type": "string",
+      "description": "CN code of the goods, for example \"7318 15\"",
+      "minLength": 4,
+      "maxLength": 16
+     },
+     "origin": {
+      "type": "string",
+      "enum": [
+       "TW",
+       "VN",
+       "IN",
+       "CN"
+      ],
+      "description": "Country of origin"
+     },
+     "tonnes": {
+      "type": "number",
+      "description": "Weight of the shipment in tonnes. Left out: 1",
+      "minimum": 0.001,
+      "maximum": 1000000
+     },
+     "year": {
+      "type": "integer",
+      "description": "Year of import, 2026 to 2030. Left out: 2026",
+      "minimum": 2026,
+      "maximum": 2030
+     }
+    },
+    "required": [
+     "cn_code",
+     "origin"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "cn_code": {
+      "type": "string"
+     },
+     "product": {
+      "type": "string"
+     },
+     "origin": {
+      "type": "string"
+     },
+     "year": {
+      "type": "integer"
+     },
+     "tonnes": {
+      "type": "number"
+     },
+     "eur_per_tonne": {
+      "type": "number"
+     },
+     "total_eur": {
+      "type": "number"
+     },
+     "eur_per_kg": {
+      "type": "number"
+     },
+     "certificate_price_eur": {
+      "type": "number"
+     },
+     "price_quarter": {
+      "type": "string"
+     },
+     "default_t_co2_per_t": {
+      "type": "number"
+     },
+     "markup_percent": {
+      "type": "number"
+     },
+     "compare_origins": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "origin": {
+         "type": "string"
+        },
+        "eur_per_tonne": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "origin",
+        "eur_per_tonne"
+       ]
+      }
+     },
+     "next_steps": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "page_for_people": {
+      "type": "string"
+     },
+     "source": {
+      "type": "object",
+      "properties": {
+       "updated": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string"
+       },
+       "license": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "updated",
+       "url",
+       "license"
+      ]
+     }
+    },
+    "required": [
+     "cn_code",
+     "product",
+     "origin",
+     "year",
+     "tonnes",
+     "eur_per_tonne",
+     "total_eur",
+     "eur_per_kg",
+     "certificate_price_eur",
+     "price_quarter",
+     "default_t_co2_per_t",
+     "markup_percent",
+     "compare_origins",
+     "next_steps",
+     "page_for_people",
+     "source"
+    ]
+   },
+   "example_input": {
+    "cn_code": "7318 15",
+    "origin": "TW",
+    "tonnes": 20,
+    "year": 2026
+   }
   }
  ]
 }
