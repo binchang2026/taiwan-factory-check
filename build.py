@@ -1,5 +1,5 @@
 """Taiwan Factory Check: read the official list of registered factories, write a static site to _site/"""
-import csv, hashlib, html, io, json, os, re, shutil, sys, time, unicodedata, zipfile
+import csv, gzip, hashlib, html, io, json, os, re, shutil, sys, time, unicodedata, zipfile
 from collections import Counter, defaultdict
 sys.path.insert(0, 'src')
 from places import CITY, DIST, G, NAME, PROD
@@ -47,9 +47,21 @@ def where():
     except Exception as e: print('index not read, using the address it gave last time:', repr(e)[:160]); return FILE
 def load():
     if len(sys.argv) > 1: return text(open(sys.argv[1], 'rb').read()), '2026-12-21'
-    url = where()
-    z = zipfile.ZipFile(io.BytesIO(fetch(url))); i = max(z.infolist(), key=lambda i: i.file_size)
-    return text(z.read(i)), '%04d-%02d-%02d' % i.date_time[:3]
+    try:
+        url = where()
+        z = zipfile.ZipFile(io.BytesIO(fetch(url))); i = max(z.infolist(), key=lambda i: i.file_size); t = text(z.read(i))
+        if t.count('\n') < 80000: raise ValueError(f'only {t.count(chr(10))} rows')
+        return t, '%04d-%02d-%02d' % i.date_time[:3]
+    except (Exception, SystemExit) as e: print('official file not read, using our own last copy:', repr(e)[:200])
+    t = gzip.decompress(fetch(SITE + 'n/reg.csv.gz', 3, 60)).decode('utf-8'); m = re.match(r'#(\d{4}-\d\d-\d\d)\n', t); return t[m.end():], m[1]
+def keep(t, fdate):
+    """Our own copy, for the day the official file can't be read; New Factory Radar uses it too. Only the columns the two sites need. Owner names are dropped and addresses stop at the district or village"""
+    R = csv.reader(io.StringIO(t)); h = [x.strip() for x in next(R)]; at = lambda k: next(i for i, x in enumerate(h) if k in x); K = ['工廠名稱', '工廠登記編號', '工廠地址', '工廠市鎮鄉村里', '統一編號', '工廠登記核准日期', '產業類別', '主要產品']; I = [at(k) for k in ('工廠名稱', '登記編號', '工廠地址', '市鎮鄉村里', '統一編號', '登記核准日期', '產業類別', '主要產品')]
+    b = io.StringIO(); w = csv.writer(b, lineterminator='\n'); w.writerow(K)
+    for r in R:
+        if len(r) < len(h): continue
+        v = [r[i].strip() for i in I]; m = re.match('.*?(科學園區|加工出口區|科技產業園區)', v[2]); e = m.end() if m else 0; v[2] = v[2][:e + 7]; v[3] = v[3][:12]; w.writerow(v)   # park name, city and district stay, so both sites read the copy exactly as they read the original
+    open(f'{OUT}/n/reg.csv.gz', 'wb').write(gzip.compress(f'#{fdate}\n{b.getvalue()}'.encode('utf-8'), 9, mtime=0))
 # English names: the trade office's daily list of registered importers and exporters. Only the tax ID and the English name are read; the columns with people, phones and addresses are never kept
 TRD = 'https://www.trade.gov.tw/OpenData/getOpenData.aspx?oid=678DFEBC68102C72'; NE = 1499; LEGAL = set('CO COMPANY LTD LIMITED INC INCORPORATED CORP CORPORATION LLC PTE PTY GMBH BV'.split())
 def ekey(s):  # same as ekey() in src/app.js
@@ -136,6 +148,8 @@ def main():
     print(total, 'rows', len(rows), 'placed; no district:', sum(miss.values()), miss.most_common(12))
     if live and sum(miss.values()) > total * .03: raise SystemExit('too many places without an English name')
     shutil.rmtree(OUT, ignore_errors=True); shutil.copytree('src/static', OUT); [shutil.copy(f'src/{f}', OUT) for f in ('style.css', 'app.js', 'audit.css', 'audit.js', 'data.css', 'data.js', 'worth.css', 'worth.js', 'bank.css', 'bank.js', 'rfq.css', 'rfq.js')]; os.makedirs(f'{OUT}/d'); os.makedirs(f'{OUT}/data'); os.makedirs(f'{OUT}/n')
+    try: keep(raw, fdate)
+    except Exception as e: print('copy not kept:', repr(e)[:200])
     W = lambda f, s: open(f'{OUT}/{f}', 'w', encoding='utf-8').write(s); J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
     # tax ID -> factories
     by = defaultdict(list); [by[r['u']].append(r) for r in rows if re.fullmatch(r'\d{8}', r['u']) and r['u'] != '00000000']; S = defaultdict(dict); nm = defaultdict(set); EN, eday = exporters(by)
