@@ -60,15 +60,19 @@ def eshard(k):
     h = 0
     for c in (k + '    ')[:4]: h = h * 31 + ord(c)
     return h % NE
+NEWX = []   # companies that registered as importer or exporter in the last 13 months: date, tax ID, names, city, import, export. For api.py. People, phones and street addresses are not kept
 SEEN = {}   # what the trade file looks like, counts only, written to latest.json so we can plan with it: column names, date shapes, new registrations by month and city
 def read_names(t):
     rd = csv.reader(io.StringIO(t)); h = [x.strip() for x in next(rd)]; u = next(i for i, x in enumerate(h) if '統一編號' in x); e = next(i for i, x in enumerate(h) if '英文名稱' in x); O = {}
+    NEWX.clear(); since = time.strftime('%Y-%m', time.gmtime(time.time() + 28800 - 396 * 86400)); zc = next((i for i, x in enumerate(h) if '中文名稱' in x), None)
     at = lambda k: next((i for i, x in enumerate(h) if k in x), None); dt, ad, q = at('原始登記日期'), at('中文營業地址'), [(k, at(k)) for k in ('進口資格', '出口資格')]; shape = Counter(); val = {k: Counter() for k, _ in q}; mon = defaultdict(Counter); rows = 0
     for r in rd:
         rows += 1
         if dt is not None and len(r) > dt:
             d = r[dt].strip(); g = re.sub(r'\D', '', d); shape[re.sub(r'\d', '9', d)[:12]] += 1; m = f'{int(g[:3]) + 1911}-{g[3:5]}' if len(g) == 7 else f'{g[:4]}-{g[4:6]}' if len(g) == 8 else ''
             if m >= '2026-07' and ad is not None and len(r) > ad: c = r[ad].strip().replace('台', '臺')[:3]; mon[m][c if c in CITY else 'other'] += 1
+            if m >= since and zc is not None and len(r) > max(zc, u, e) and re.fullmatch(r'\d{8}', r[u].strip()):
+                c = r[ad].strip().replace('台', '臺')[:3] if ad is not None and len(r) > ad else ''; yes = [i is not None and len(r) > i and r[i].strip() == '有' for _, i in q]; NEWX.append((f'{m}-{g[-2:]}', r[u].strip(), re.sub(r'\s+', '', r[zc])[:60], re.sub(r'\s+', ' ', r[e]).strip()[:110], c if c in CITY else '', *yes))
         for k, i in q:
             if i is not None and len(r) > i: val[k][r[i].strip()[:6]] += 1
         if len(r) <= max(u, e): continue
@@ -166,7 +170,7 @@ def main():
 
 def API(rows, by, EN, eday, fdate, y1):   # JSON for AI agents, see api.py. A fault there must not keep the pages from going out
     if os.path.isdir('agent'): shutil.copytree('agent', f'{OUT}/agent', dirs_exist_ok=True)   # the MCP server file, served from the same address
-    try: import api; print('api', api.make(OUT, SITE, rows, by, EN, eday, fdate, CITY, CL, NAME, PROD, y1, NS, NE))
+    try: import api; print('api', api.make(OUT, SITE, rows, by, EN, eday, fdate, CITY, CL, NAME, PROD, y1, NS, NE, NEWX))
     except Exception as e: shutil.rmtree(f'{OUT}/api', ignore_errors=True); print('api not written:', repr(e)[:300])
 VC = "<script>(function(){try{var S='twcheck',q=location.search;if(/[?&]embed=1/.test(q))return;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})}).catch(function(){})}catch(e){}})()</script>"
 ME = {'@type': 'Person', 'name': 'Bin Chang', 'jobTitle': 'Industrial engineer', 'url': AUTHOR, 'sameAs': [GIG]}
@@ -385,7 +389,7 @@ def apidoc(x):
     faq = [('Is there an API to check if a Taiwan company has a factory?', f'Yes. Take the first three digits of the 8-digit tax ID, get that file from this site, and look up the full number in it. The answer lists each registered factory with its city, district, products and month of registration. It is free and needs no key.'),
            ('How is this different from a company registry API?', 'The company register shows name, status, capital and directors. It does not show whether the company makes anything. This data comes from the separate register of factories, so it tells a factory from a trading company.'),
            ('What does it mean if the tax ID is not in the file?', 'No factory in operation is registered under that number. It can be an honest trading company, a group whose factory has another tax ID, or a workshop too small to have to register. Let your software ask a question, not reject the supplier.'),
-           ('Can an AI agent use it?', f'Yes. There is an MCP server in one file with four tools: check a supplier, find a company by name, see where a product is made, list new factories. Agents that read OpenAPI can use <a href="api/v1/openapi.json">the description file</a>.'),
+           ('Can an AI agent use it?', f'Yes. There is an MCP server in one file with five tools: check a supplier, find a company by name, see where a product is made, list new factories, list new exporters. Agents that read OpenAPI can use <a href="api/v1/openapi.json">the description file</a>.'),
            ('May I use the data in a product I sell?', 'Yes. The source is open government data under the <a href="https://data.gov.tw/license" rel="noopener">Open Government Data License 1.0</a>. Name the Industrial Development Administration, Taiwan, as the source. There is no promise of uptime on the free files. If you depend on them, leave a message.')]
     ld = [crumbs('API', path), {'@type': 'WebAPI', 'name': 'Taiwan Factory API', 'url': SITE + path, 'description': desc, 'documentation': SITE + 'api/v1/openapi.json', 'termsOfService': 'https://data.gov.tw/license', 'provider': ME, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}, {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub('<[^>]+>', '', a)}} for q, a in faq]}]
     r = x['by'][ex][0]; first = json.dumps({'companies': {ex: {'factories': [{'name': r['n'], 'city': CL(r['c']), 'district': r['d'], 'registered': r['y'], 'products': [{'code': p, 'name': NAME[p]} for p in r['p'][:3]]}]}}}, ensure_ascii=False, indent=2); O = sorted(((k, PROD[k][1]) for k in PROD), key=lambda t: t[1])
