@@ -8,6 +8,7 @@ Is this Taiwan company a registered factory, and does it make what you are buyin
 | `find_company` | Which tax ID belongs to this Chinese or English company name? |
 | `where_is_it_made` | How many factories in Taiwan make this product, and in which cities? |
 | `new_factories` | Who registered a new factory last month, in this city or industry? |
+| `new_exporters` | Which companies just registered to import or export, and do they have a factory? |
 
 ## Use it
 
@@ -42,8 +43,8 @@ The file asks binchang2026.github.io for public data files. The first three digi
 
 ## How it was checked
 
-Against answers worked out from the register file by separate code: 2,300 tax IDs, 600 company names, 83 product groups and 24 month totals, no differences. 8,000 product questions, no wrong "yes". These tests used a made-up register with the same columns as the real one.
+Against answers worked out from the register file by separate code: 2,300 tax IDs, 600 company names, 83 product groups, 24 months of new factories and 13 months of new exporters, no differences. 8,000 product questions, no wrong "yes". These tests used a made-up register with the same columns as the real one.
 
-Data: list of registered factories, Industrial Development Administration, Taiwan, Open Government Data License 1.0, refreshed weekly. No owner names, phone numbers or street addresses.
+Data: list of registered factories, Industrial Development Administration, Taiwan, Open Government Data License 1.0, refreshed weekly. English names and new exporters: International Trade Administration, same license. No owner names, phone numbers or street addresses.
 
 Someone to walk the floor for you, or a question: [Bin Chang](https://binchang2026.github.io/taiwan-factory-check/)

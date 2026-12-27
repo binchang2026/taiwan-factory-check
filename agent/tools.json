@@ -569,6 +569,141 @@
     "industry": "machinery",
     "limit": 3
    }
+  },
+  {
+   "name": "new_exporters",
+   "title": "Companies that just registered to import or export",
+   "description": "Lists Taiwan companies that registered as importers or exporters in one month, newest first, by city. For customs brokers, forwarders, export insurance and banks who want companies that are about to trade.",
+   "limits": "Registered means allowed to trade, not that anything has been shipped. The current month is not complete.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "month": {
+      "type": "string",
+      "description": "Month as YYYY-MM. Left out: the newest full month",
+      "minLength": 7,
+      "maxLength": 7
+     },
+     "city": {
+      "type": "string",
+      "description": "City or county, English or Chinese",
+      "maxLength": 30
+     },
+     "only_with_factory": {
+      "type": "boolean",
+      "description": "Only companies that also have a registered factory"
+     },
+     "only_exporters": {
+      "type": "boolean",
+      "description": "Only companies that may export"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "How many to list, 1 to 200. Left out: 50",
+      "minimum": 1,
+      "maximum": 200
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "month": {
+      "type": "string"
+     },
+     "month_complete": {
+      "type": "boolean"
+     },
+     "total": {
+      "type": "integer"
+     },
+     "listed": {
+      "type": "integer"
+     },
+     "companies": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "date": {
+         "type": "string"
+        },
+        "tax_id": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        },
+        "name_en": {
+         "type": "string"
+        },
+        "city": {
+         "type": "string"
+        },
+        "may_import": {
+         "type": "boolean"
+        },
+        "may_export": {
+         "type": "boolean"
+        },
+        "has_registered_factory": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "date",
+        "tax_id",
+        "name",
+        "city",
+        "may_import",
+        "may_export",
+        "has_registered_factory"
+       ]
+      }
+     },
+     "months_available": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "source": {
+      "type": "object",
+      "properties": {
+       "updated": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string"
+       },
+       "license": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "updated",
+       "url",
+       "license"
+      ]
+     }
+    },
+    "required": [
+     "month",
+     "month_complete",
+     "total",
+     "listed",
+     "companies",
+     "months_available",
+     "source"
+    ]
+   },
+   "example_input": {
+    "city": "Taichung",
+    "only_with_factory": true,
+    "limit": 3
+   }
   }
  ]
 }
