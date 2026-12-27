@@ -4,6 +4,9 @@ Type a Taiwan tax ID or a company name and see whether it is a registered factor
 
 **[Check a supplier](https://binchang2026.github.io/taiwan-factory-check/)** · **[How many factories, by city and product, with CSV](https://binchang2026.github.io/taiwan-factory-check/taiwan-factory-data.html)**
 
+## For AI agents and scripts
+[Try it on a page](https://binchang2026.github.io/taiwan-factory-check/taiwan-factory-api.html) · [Free JSON, no key](https://binchang2026.github.io/taiwan-factory-check/api/v1/index.json) · [OpenAPI](https://binchang2026.github.io/taiwan-factory-check/api/v1/openapi.json) · [MCP server in one file](https://binchang2026.github.io/taiwan-factory-check/agent/README.md)
+
 ## Before you pay a deposit
 [7 checks before you pay](https://binchang2026.github.io/taiwan-factory-check/how-to-check.html) · [Check a Taiwan tax ID](https://binchang2026.github.io/taiwan-factory-check/taiwan-vat-number.html) · [Supplier changed bank details?](https://binchang2026.github.io/taiwan-factory-check/supplier-bank-details-check.html) · [RFQ email in English and Chinese](https://binchang2026.github.io/taiwan-factory-check/rfq-email-template-chinese.html) · [Factory audit checklist](https://binchang2026.github.io/taiwan-factory-check/factory-audit-checklist.html) · [AQL sampling calculator](https://binchang2026.github.io/taiwan-factory-check/aql-calculator.html) · [Is a factory visit worth it?](https://binchang2026.github.io/taiwan-factory-check/factory-inspection-cost.html) · [What to look at on a visit](https://binchang2026.github.io/taiwan-factory-check/taiwan-factory-visit.html) · [How many factories in Taiwan, CSV](https://binchang2026.github.io/taiwan-factory-check/taiwan-factory-data.html)
 
