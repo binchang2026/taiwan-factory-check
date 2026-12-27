@@ -37,9 +37,17 @@ def text(b):
         try: return b.decode(enc)
         except UnicodeDecodeError: pass
     return b.decode('utf-8', 'replace')
+# 2026-12-27: ida.gov.tw began to refuse GitHub (403). It only holds a small index that says where the file is; the file is on this other government server. If the index can’t be read, use the address it gave last time
+FILE = 'https://serv.gcis.nat.gov.tw/RDownLoad/Data/statistical/%E7%94%9F%E7%94%A2%E4%B8%AD%E5%B7%A5%E5%BB%A0%E6%B8%85%E5%86%8A.zip'
+def where():
+    import requests
+    try:
+        r = requests.get(INDEX, timeout=(12, 30), headers={'User-Agent': 'Mozilla/5.0 (compatible; taiwan-factory-check/1.0; open data)'}); r.raise_for_status()
+        return [x[-1] for x in csv.reader(io.StringIO(text(r.content))) if x and x[-1].startswith('http')][-1]
+    except Exception as e: print('index not read, using the address it gave last time:', repr(e)[:160]); return FILE
 def load():
     if len(sys.argv) > 1: return text(open(sys.argv[1], 'rb').read()), '2026-12-21'
-    url = [r[-1] for r in csv.reader(io.StringIO(text(fetch(INDEX)))) if r and r[-1].startswith('http')][-1]
+    url = where()
     z = zipfile.ZipFile(io.BytesIO(fetch(url))); i = max(z.infolist(), key=lambda i: i.file_size)
     return text(z.read(i)), '%04d-%02d-%02d' % i.date_time[:3]
 # English names: the trade office's daily list of registered importers and exporters. Only the tax ID and the English name are read; the columns with people, phones and addresses are never kept
