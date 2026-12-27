@@ -1,0 +1,574 @@
+{
+ "name": "taiwan-factory",
+ "version": "1.0.0",
+ "website": "https://binchang2026.github.io/taiwan-factory-check/",
+ "run": {
+  "mcp": "node taiwan-factory.js",
+  "one_call": "node taiwan-factory.js --call <tool> '<json>'",
+  "needs": "Node 18 or newer, no packages. Reads https://binchang2026.github.io"
+ },
+ "tools": [
+  {
+   "name": "check_supplier",
+   "title": "Check a Taiwan supplier by tax ID",
+   "description": "Give the 8-digit tax ID of a Taiwan company. Says whether it has a registered factory, where, since when and for which products, and what to ask next. Use it before a deposit is paid.",
+   "limits": "No factory found is not proof of fraud: honest trading companies have none. A registration says nothing about quality, price or capacity.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "tax_id": {
+      "type": "string",
+      "description": "8-digit tax ID (UBN, 統一編號), for example \"22099131\"",
+      "minLength": 1,
+      "maxLength": 20
+     },
+     "product": {
+      "type": "string",
+      "description": "What the user wants to buy, in English, for example \"screws\" or \"plastic parts\". Compared with the products the factory is registered for",
+      "maxLength": 80
+     }
+    },
+    "required": [
+     "tax_id"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "tax_id": {
+      "type": "string"
+     },
+     "verdict": {
+      "type": "string",
+      "enum": [
+       "registered_factory",
+       "no_registered_factory",
+       "not_a_valid_tax_id"
+      ]
+     },
+     "name_en": {
+      "type": "string"
+     },
+     "factories": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "city": {
+         "type": "string"
+        },
+        "city_zh": {
+         "type": "string"
+        },
+        "district": {
+         "type": "string"
+        },
+        "registered": {
+         "type": "string"
+        },
+        "products": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "string"
+           },
+           "name": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "code",
+           "name"
+          ]
+         }
+        },
+        "special_registration": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "name",
+        "city",
+        "city_zh",
+        "district",
+        "registered",
+        "products"
+       ]
+      }
+     },
+     "product_match": {
+      "type": "string",
+      "enum": [
+       "yes",
+       "no",
+       "not_asked",
+       "cannot_tell"
+      ]
+     },
+     "flags": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "level": {
+         "type": "string",
+         "enum": [
+          "fine",
+          "ask",
+          "stop"
+         ]
+        },
+        "code": {
+         "type": "string"
+        },
+        "text": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "level",
+        "code",
+        "text"
+       ]
+      }
+     },
+     "next_steps": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "page_for_people": {
+      "type": "string"
+     },
+     "source": {
+      "type": "object",
+      "properties": {
+       "updated": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string"
+       },
+       "license": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "updated",
+       "url",
+       "license"
+      ]
+     }
+    },
+    "required": [
+     "tax_id",
+     "verdict",
+     "factories",
+     "product_match",
+     "flags",
+     "next_steps",
+     "page_for_people",
+     "source"
+    ]
+   },
+   "example_input": {
+    "tax_id": "22099131",
+    "product": "semiconductors"
+   }
+  },
+  {
+   "name": "find_company",
+   "title": "Find a Taiwan company by name",
+   "description": "Give a company name in Chinese or English. Returns companies with that name and their tax IDs, to use with check_supplier. Chinese: matches the start of the name, factories only. English: start of the name used for export, legal endings ignored; exact matches first.",
+   "limits": "Several companies can share a name. Always confirm the tax ID with the supplier.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Company name, for example \"台灣積體電路\" or \"Sun Moon Precision Co., Ltd.\"",
+      "minLength": 2,
+      "maxLength": 120
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "searched": {
+      "type": "string",
+      "enum": [
+       "chinese",
+       "english"
+      ]
+     },
+     "matches": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "tax_id": {
+         "type": "string"
+        },
+        "has_registered_factory": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "name",
+        "tax_id",
+        "has_registered_factory"
+       ]
+      }
+     },
+     "total": {
+      "type": "integer"
+     },
+     "note": {
+      "type": "string"
+     },
+     "source": {
+      "type": "object",
+      "properties": {
+       "updated": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string"
+       },
+       "license": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "updated",
+       "url",
+       "license"
+      ]
+     }
+    },
+    "required": [
+     "searched",
+     "matches",
+     "total",
+     "note",
+     "source"
+    ]
+   },
+   "example_input": {
+    "name": "台灣積體電路製造"
+   }
+  },
+  {
+   "name": "where_is_it_made",
+   "title": "Where in Taiwan a product is made",
+   "description": "Give a product. Returns how many factories in Taiwan are registered for it, the cities and districts where they are, and similar product groups. Use it to plan a sourcing trip or to judge how much choice there is.",
+   "limits": "Counts registrations, not output. Product groups are broad: \"screws\" also covers springs and other metal goods.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "product": {
+      "type": "string",
+      "description": "Product in English, for example \"bicycle parts\", or a three-digit product code",
+      "minLength": 2,
+      "maxLength": 80
+     },
+     "city": {
+      "type": "string",
+      "description": "Only this city or county, English or Chinese",
+      "maxLength": 30
+     }
+    },
+    "required": [
+     "product"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "product": {
+      "type": "object",
+      "properties": {
+       "code": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "code",
+       "name"
+      ]
+     },
+     "area": {
+      "type": "string"
+     },
+     "factories": {
+      "type": "integer"
+     },
+     "registered_last_12_months_all_taiwan": {
+      "type": "integer"
+     },
+     "cities": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string"
+        },
+        "factories": {
+         "type": "integer"
+        },
+        "share_percent": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "city",
+        "factories",
+        "share_percent"
+       ]
+      }
+     },
+     "top_districts": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string"
+        },
+        "district": {
+         "type": "string"
+        },
+        "factories": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "city",
+        "district",
+        "factories"
+       ]
+      }
+     },
+     "other_groups": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "code": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        },
+        "factories": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "code",
+        "name",
+        "factories"
+       ]
+      }
+     },
+     "note": {
+      "type": "string"
+     },
+     "page_for_people": {
+      "type": "string"
+     },
+     "source": {
+      "type": "object",
+      "properties": {
+       "updated": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string"
+       },
+       "license": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "updated",
+       "url",
+       "license"
+      ]
+     }
+    },
+    "required": [
+     "product",
+     "area",
+     "factories",
+     "registered_last_12_months_all_taiwan",
+     "cities",
+     "top_districts",
+     "other_groups",
+     "source"
+    ]
+   },
+   "example_input": {
+    "product": "bicycle parts"
+   }
+  },
+  {
+   "name": "new_factories",
+   "title": "Factories newly registered in Taiwan",
+   "description": "Lists factories registered in one month, newest first, by city and industry. For sellers of machines, tools, transport, energy or insurance who want companies that have just started.",
+   "limits": "Registration day is not the day production started. \"special\" are older factories that have now registered, not new ones; they are left out unless asked for.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "month": {
+      "type": "string",
+      "description": "Month as YYYY-MM. Left out: the newest full month. The last 12 are kept",
+      "maxLength": 7,
+      "minLength": 7
+     },
+     "city": {
+      "type": "string",
+      "description": "City or county, English or Chinese",
+      "maxLength": 30
+     },
+     "industry": {
+      "type": "string",
+      "description": "Industry in English, for example \"metal products\", or a two-digit code",
+      "maxLength": 60
+     },
+     "include_special": {
+      "type": "boolean",
+      "description": "Also list special registrations of older factories"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "How many to list, 1 to 200. Left out: 50",
+      "minimum": 1,
+      "maximum": 200
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "month": {
+      "type": "string"
+     },
+     "total": {
+      "type": "integer"
+     },
+     "factories": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "date": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        },
+        "tax_id": {
+         "type": "string"
+        },
+        "city": {
+         "type": "string"
+        },
+        "district_zh": {
+         "type": "string"
+        },
+        "kind": {
+         "type": "string"
+        },
+        "industries": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "products_zh": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "date",
+        "name",
+        "city",
+        "district_zh",
+        "kind",
+        "industries",
+        "products_zh"
+       ]
+      }
+     },
+     "listed": {
+      "type": "integer"
+     },
+     "months_available": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "source": {
+      "type": "object",
+      "properties": {
+       "updated": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string"
+       },
+       "license": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "updated",
+       "url",
+       "license"
+      ]
+     }
+    },
+    "required": [
+     "month",
+     "total",
+     "factories",
+     "listed",
+     "months_available",
+     "source"
+    ]
+   },
+   "example_input": {
+    "city": "Taichung",
+    "industry": "machinery",
+    "limit": 3
+   }
+  }
+ ]
+}

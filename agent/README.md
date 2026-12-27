@@ -1,0 +1,49 @@
+# taiwan-factory: check a Taiwan supplier, for AI agents
+
+Is this Taiwan company a registered factory, and does it make what you are buying? One file, Node 18 or newer, no packages, no key, free.
+
+| Tool | Question it answers |
+|---|---|
+| `check_supplier` | Does this 8-digit tax ID have a registered factory? For which products? What should the buyer ask next? |
+| `find_company` | Which tax ID belongs to this Chinese or English company name? |
+| `where_is_it_made` | How many factories in Taiwan make this product, and in which cities? |
+| `new_factories` | Who registered a new factory last month, in this city or industry? |
+
+## Use it
+
+Get the file: https://binchang2026.github.io/taiwan-factory-check/agent/taiwan-factory.js
+
+As an MCP server (stdio; protocol 2026-07-28, and 2025-11-25 and older):
+
+```json
+{"mcpServers":{"taiwan-factory":{"command":"node","args":["/path/to/taiwan-factory.js"]}}}
+```
+
+Without MCP, one call at a time:
+
+```
+node taiwan-factory.js --list
+node taiwan-factory.js --call check_supplier '{"tax_id":"22099131","product":"semiconductors"}'
+```
+
+Inputs, outputs and limits of every tool: https://binchang2026.github.io/taiwan-factory-check/agent/tools.json
+
+No Node? The same data is plain JSON: https://binchang2026.github.io/taiwan-factory-check/api/v1/index.json ([OpenAPI](https://binchang2026.github.io/taiwan-factory-check/api/v1/openapi.json)). New registrations: https://binchang2026.github.io/new-factory-radar/api/v1/index.json
+
+## What the answers mean
+
+- `registered_factory`: at least one factory in operation is registered under this tax ID. It says nothing about quality, capacity or price.
+- `no_registered_factory`: a question to ask, not proof of fraud. Honest trading companies have no factory. Ask which factory makes the goods, then check that tax ID.
+- `not_a_valid_tax_id`: the check digit is wrong, so nobody has this number.
+- `product_match` is `yes` only when every word of the product fits one registered product group. If only part fits, the answer is `cannot_tell`.
+- A connection problem is reported as an error, never as "no factory".
+
+The file asks binchang2026.github.io for public data files. The first three digits of a tax ID, or a number made from the first letters of a name, pick the file; the full number and name stay on your computer.
+
+## How it was checked
+
+Against answers worked out from the register file by separate code: 2,300 tax IDs, 600 company names, 83 product groups and 24 month totals, no differences. 8,000 product questions, no wrong "yes". These tests used a made-up register with the same columns as the real one.
+
+Data: list of registered factories, Industrial Development Administration, Taiwan, Open Government Data License 1.0, refreshed weekly. No owner names, phone numbers or street addresses.
+
+Someone to walk the floor for you, or a question: [Bin Chang](https://binchang2026.github.io/taiwan-factory-check/)
