@@ -1,6 +1,6 @@
 {
  "name": "taiwan-factory",
- "version": "1.0.0",
+ "version": "1.0.1",
  "website": "https://binchang2026.github.io/taiwan-factory-check/",
  "run": {
   "mcp": "node taiwan-factory.js",
