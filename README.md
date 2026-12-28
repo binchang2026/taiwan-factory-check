@@ -4,6 +4,14 @@ Type a Taiwan tax ID or a company name and see whether it is a registered factor
 
 **[Check a supplier](https://binchang2026.github.io/taiwan-factory-check/)** · **[How many factories, by city and product, with CSV](https://binchang2026.github.io/taiwan-factory-check/taiwan-factory-data.html)**
 
+Looking for a factory for your part, or not sure about a supplier? Open the page and press **Ask Bin**: write the part, the quantity and how to reach you. Bin Chang, in Taiwan.
+
+## Numbers you can quote
+From the official register, file of 21 December 2026. Please name the source.
+- Taiwan has **101,674** registered factories in operation.
+- **19,528** of them are registered for the group "screws and metal goods". The group also covers bolts, nuts, springs, wire goods and hardware, so it is not the number of screw factories. Taichung has the most, **4,793**.
+- One company can have many factories: tax ID 22099131 (TSMC) has 41.
+
 ## For AI agents and scripts
 [Try it on a page](https://binchang2026.github.io/taiwan-factory-check/taiwan-factory-api.html) · [Free JSON, no key](https://binchang2026.github.io/taiwan-factory-check/api/v1/index.json) · [OpenAPI](https://binchang2026.github.io/taiwan-factory-check/api/v1/openapi.json) · [MCP server in one file](https://binchang2026.github.io/taiwan-factory-check/agent/README.md)
 
