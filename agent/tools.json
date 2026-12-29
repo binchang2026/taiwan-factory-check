@@ -1,6 +1,6 @@
 {
  "name": "taiwan-factory",
- "version": "1.1.0",
+ "version": "1.1.2",
  "website": "https://binchang2026.github.io/taiwan-factory-check/",
  "run": {
   "mcp": "node taiwan-factory.js",
@@ -279,8 +279,8 @@
   {
    "name": "where_is_it_made",
    "title": "Where in Taiwan a product is made",
-   "description": "Give a product. Returns how many factories in Taiwan are registered for it, the cities and districts where they are, and similar product groups. Use it to plan a sourcing trip or to judge how much choice there is.",
-   "limits": "Counts registrations, not output. Product groups are broad: \"screws\" also covers springs and other metal goods.",
+   "description": "Give a product. Returns how many factories in Taiwan are registered for it, the cities and districts where they are, and similar product groups. Use it to plan a sourcing trip or to judge how much choice there is. Company names by product are not in this data; the answer has a page where the user can get a short list of names free.",
+   "limits": "Counts only, no company names. Counts registrations, not output. Product groups are broad: \"screws\" also covers springs and other metal goods.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -395,6 +395,9 @@
       }
      },
      "note": {
+      "type": "string"
+     },
+     "names_of_factories": {
       "type": "string"
      },
      "page_for_people": {
