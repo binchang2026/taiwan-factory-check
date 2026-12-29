@@ -49,4 +49,4 @@ Against answers worked out from the register file by separate code: 2,300 tax ID
 
 Data: list of registered factories, Industrial Development Administration, Taiwan, Open Government Data License 1.0, refreshed weekly. English names and new exporters: International Trade Administration, same license. Prices: Eurostat. Carbon values: European Commission. No owner names, phone numbers or street addresses.
 
-Someone to walk the floor for you, or a question: [Bin Chang](https://binchang2026.github.io/taiwan-factory-check/)
+Someone to walk the floor for you, or a question: **[Ask Bin Chang](https://binchang2026.github.io/taiwan-factory-check/#ask-gh)**. Free, no account
