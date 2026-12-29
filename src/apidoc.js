@@ -1,7 +1,7 @@
 /* Try the public JSON on the page: pick a question, see the address and the real answer. Nothing typed here is stored */
 (()=>{const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e},A=window.AP,B=A.base,L=A.local,V={t:'a',p:0},memo={};let N=1,lines=[],hi=new Set(),run=0,last=null;
 const get=async u=>memo[u]!==undefined?memo[u]:(memo[u]=await fetch(u).then(r=>r.status===404?null:r.ok?r.json():Promise.reject(r.status)));
-const q=()=>+$('#a-q').value,id=()=>$('#a-t').value.normalize('NFKC').replace(/[\s-]/g,'').replace(/^TW/i,'');
+const q=()=>+$('#a-q').value,id=()=>$('#a-t').value.normalize('NFKC').replace(/[\s-]/g,'').replace(/^\D*(?=\d{8}\D*$)|^TW/i,'').replace(/^(\d{8})\D+$/,'$1');
 const url=()=>q()===0?B+`taiwan-factory-check/api/v1/tax/${/^\d{3}/.test(id())?id().slice(0,3):'220'}.json`:q()===1?B+'taiwan-factory-check/api/v1/products.json':B+'new-factory-radar/api/v1/latest.json';
 /* long lists are cut for the screen, and the page says so */
 const cut=(o,n,w)=>o.length>n?[...o.slice(0,n),`… ${(o.length-n).toLocaleString('en')} more ${w}`]:o;

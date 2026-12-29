@@ -8,9 +8,9 @@ term:[['FOB Taiwan port','FOB 台灣港口'],['EXW factory','EXW 工廠交貨'],
 when:[['No fixed date','還沒有固定日期'],['Within 1 month','1 個月內'],['Within 2 months','2 個月內'],['Within 3 months','3 個月內'],['Within 6 months','6 個月內']]};
 const f=x=>x.toLocaleString('en-US');
 /* '500 / 5,000', '5k', '500,5000', '1 000' -> numbers. A comma or a dot only counts as thousands when three digits follow */
-const qty=s=>{const t=String(s).normalize('NFKC').replace(/(\d)[ ,.](?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)\s*k\b/gi,(m,x)=>Math.round(x*1000));return[...new Set((t.match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(x=>x>=1))]};
+const qty=s=>{const t=String(s).normalize('NFKC').replace(/(?<![\d,])\d{1,2}(?:,\d\d)+,\d{3}(?!\d)/g,m=>m.replace(/,/g,'')).replace(/(\d)[ ,.'’](?=\d{3}(?!\d))/g,'$1').replace(/(\d+(?:\.\d+)?)\s*(k|m|million|thousand)\b/gi,(m,x,u)=>Math.round(x*(/^(k|t)/i.test(u)?1e3:1e6)));return[...new Set((t.match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(x=>x>=1))]};
 /* words such as 'a month' stay as typed; plain numbers are tidied */
-const plain=s=>!/[^\d\s,.\/;+|、，。／-]/.test(String(s).normalize('NFKC').replace(/(\d)\s*k\b/gi,'$1').replace(/\b(pcs?|pieces?|and|or|units?)\b\.?/gi,''));
+const plain=s=>!/[^\d\s,.'’\/;+|、，。／-]/.test(String(s).normalize('NFKC').replace(/(\d)\s*(?:k|m|million|thousand)\b/gi,'$1').replace(/(?<![a-z])(pcs?|pieces?|ea|each|and|or|units?)\b\.?/gi,''));
 const ASK=[['Unit price at each quantity, and the currency','各數量的單價和幣別'],['Tooling or fixture cost, and who owns the tool','模具或治具費用，模具歸誰'],['Sample cost and days to make samples','樣品費用、打樣天數'],['Production lead time in days','量產交期（天）'],['Minimum order quantity','最低訂購量'],['Payment terms, and how long the price is good for','付款條件、報價有效期限'],['Inspection report and material certificate you can send','可以提供的檢驗報告和材質證明'],['Is it made in your own factory? Please give your 8-digit tax ID','是不是在貴公司自己的工廠生產？請附上統一編號']];
 const make=S=>{const q=qty(S.qty),o=k=>O[k][S[k]]||O[k][0],p=S.part.trim(),me=S.me.trim(),e=[],z=[];
 const Q=q.map(f),raw=S.qty.trim(),ok=plain(raw);
