@@ -4,13 +4,28 @@ Type a Taiwan tax ID or a company name and see whether it is a registered factor
 
 **[Check a supplier](https://binchang2026.github.io/taiwan-factory-check/)** · **[How many factories, by city and product, with CSV](https://binchang2026.github.io/taiwan-factory-check/taiwan-factory-data.html)**
 
-Looking for a factory for your part, or not sure about a supplier? Open the page and press **Ask Bin**: write the part, the quantity and how to reach you. Bin Chang, in Taiwan.
+Looking for a factory for your part, or not sure about a supplier? **[Ask Bin](https://binchang2026.github.io/taiwan-factory-check/#ask-gh)**: write the part, the quantity and how to reach you. Free, no account. Bin Chang, in Taiwan.
+
+**Read first:** [Factory or trading company? How to tell](guides/is-my-taiwan-supplier-a-factory-or-a-trading-company.md) · [Supplier changed its bank details: what to check](guides/taiwan-supplier-changed-bank-details-what-to-check.md)
 
 ## Numbers you can quote
 From the official register, file of 21 December 2026. Please name the source.
 - Taiwan has **101,674** registered factories in operation.
 - **19,528** of them are registered for the group "screws and metal goods". The group also covers bolts, nuts, springs, wire goods and hardware, so it is not the number of screw factories. Taichung has the most, **4,793**.
 - One company can have many factories: tax ID 22099131 (TSMC) has 41.
+
+| What they are registered to make | Factories | Most of them in |
+|---|---|---|
+| [Screws, springs and metal goods](https://binchang2026.github.io/taiwan-factory-check/screws-metal-goods.html) | 19,528 | Taichung (4,793) |
+| [Hand tools, cutting tools and molds](https://binchang2026.github.io/taiwan-factory-check/tools-molds.html) | 10,183 | New Taipei (3,617) |
+| [Pumps, valves, bearings and general machinery](https://binchang2026.github.io/taiwan-factory-check/general-machinery.html) | 19,835 | Taichung (6,516) |
+| [Machine tools](https://binchang2026.github.io/taiwan-factory-check/machine-tools.html) | 3,850 | Taichung (1,496) |
+| [Plastic products](https://binchang2026.github.io/taiwan-factory-check/plastic-products.html) | 10,422 | New Taipei (2,269) |
+| [Car parts](https://binchang2026.github.io/taiwan-factory-check/car-parts.html) | 5,997 | Taichung (1,431) |
+| [Bicycles and bicycle parts](https://binchang2026.github.io/taiwan-factory-check/bicycle-parts.html) | 2,287 | Taichung (967) |
+| [Printed circuit boards](https://binchang2026.github.io/taiwan-factory-check/circuit-boards.html) | 511 | Taoyuan (326) |
+
+A factory can be registered for several products, so these add up to more than the total.
 
 ## For AI agents and scripts
 [Try it on a page](https://binchang2026.github.io/taiwan-factory-check/taiwan-factory-api.html) · [Free JSON, no key](https://binchang2026.github.io/taiwan-factory-check/api/v1/index.json) · [OpenAPI](https://binchang2026.github.io/taiwan-factory-check/api/v1/openapi.json) · [MCP server in one file](https://binchang2026.github.io/taiwan-factory-check/agent/README.md)
