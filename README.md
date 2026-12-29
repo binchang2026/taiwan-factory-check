@@ -8,6 +8,7 @@ Looking for a factory for your part, or not sure about a supplier? **[Ask Bin](h
 
 **Read first:** [Factory or trading company? How to tell](guides/is-my-taiwan-supplier-a-factory-or-a-trading-company.md) · [Supplier changed its bank details: what to check](guides/taiwan-supplier-changed-bank-details-what-to-check.md)
 
+<!-- auto -->
 ## Numbers you can quote
 From the official register, file of 21 December 2026. Please name the source.
 - Taiwan has **101,674** registered factories in operation.
@@ -26,6 +27,7 @@ From the official register, file of 21 December 2026. Please name the source.
 | [Printed circuit boards](https://binchang2026.github.io/taiwan-factory-check/circuit-boards.html) | 511 | Taoyuan (326) |
 
 A factory can be registered for several products, so these add up to more than the total.
+<!-- /auto -->
 
 ## For AI agents and scripts
 [Try it on a page](https://binchang2026.github.io/taiwan-factory-check/taiwan-factory-api.html) · [Free JSON, no key](https://binchang2026.github.io/taiwan-factory-check/api/v1/index.json) · [OpenAPI](https://binchang2026.github.io/taiwan-factory-check/api/v1/openapi.json) · [MCP server in one file](https://binchang2026.github.io/taiwan-factory-check/agent/README.md)
