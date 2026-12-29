@@ -1,6 +1,6 @@
 {
  "name": "taiwan-factory",
- "version": "1.0.1",
+ "version": "1.1.0",
  "website": "https://binchang2026.github.io/taiwan-factory-check/",
  "run": {
   "mcp": "node taiwan-factory.js",
@@ -143,6 +143,9 @@
       "items": {
        "type": "string"
       }
+     },
+     "a_person_can_help": {
+      "type": "string"
      },
      "page_for_people": {
       "type": "string"
@@ -826,6 +829,9 @@
       "items": {
        "type": "string"
       }
+     },
+     "a_person_can_help": {
+      "type": "string"
      },
      "note": {
       "type": "string"

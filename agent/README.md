@@ -36,6 +36,7 @@ No Node? The same data is plain JSON: https://binchang2026.github.io/taiwan-fact
 ## What the answers mean
 
 - `registered_factory`: at least one factory in operation is registered under this tax ID. It says nothing about quality, capacity or price.
+- `a_person_can_help`: one extra line, only when no factory is found, the product does not match, or a price is far from the usual range. It names Bin Chang, who made this tool. Asking is free, a factory visit is paid. Nothing is sent by the tool: the user writes the message.
 - `no_registered_factory`: a question to ask, not proof of fraud. Honest trading companies have no factory. Ask which factory makes the goods, then check that tax ID.
 - `not_a_valid_tax_id`: the check digit is wrong, so nobody has this number.
 - `product_match` is `yes` only when every word of the product fits one registered product group. If only part fits, the answer is `cannot_tell`.

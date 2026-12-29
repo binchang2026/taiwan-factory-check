@@ -3,7 +3,7 @@
  "name": "io.github.binchang2026/taiwan-factory",
  "title": "Taiwan factory check",
  "description": "Check a Taiwan supplier by tax ID: registered factory, products, new factories, EU prices, CBAM.",
- "version": "1.0.1",
+ "version": "1.1.0",
  "websiteUrl": "https://binchang2026.github.io/taiwan-factory-check/",
  "repository": {
   "url": "https://github.com/binchang2026/taiwan-factory-check",
@@ -13,8 +13,8 @@
  "packages": [
   {
    "registryType": "mcpb",
-   "identifier": "https://github.com/binchang2026/taiwan-factory-check/releases/download/taiwan-factory-v1.0.1/taiwan-factory.mcpb",
-   "fileSha256": "04fa50894f77bbbf81c68efba5b79be0c00f7c51d98785ce587eb5485825639d",
+   "identifier": "https://github.com/binchang2026/taiwan-factory-check/releases/download/taiwan-factory-v1.1.0/taiwan-factory.mcpb",
+   "fileSha256": "e938e99d9b360f8062667d19c39170dc9c737a88e9f229aea7675f6ad7be9e8f",
    "transport": {
     "type": "stdio"
    }
