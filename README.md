@@ -6,7 +6,7 @@ Type a Taiwan tax ID or a company name and see whether it is a registered factor
 
 Looking for a factory for your part, or not sure about a supplier? **[Ask Bin](https://binchang2026.github.io/taiwan-factory-check/#ask-gh)**: write the part, the quantity and how to reach you. Free, no account. Bin Chang, in Taiwan.
 
-**Read first:** [Factory or trading company? How to tell](guides/is-my-taiwan-supplier-a-factory-or-a-trading-company.md) · [Supplier changed its bank details: what to check](guides/taiwan-supplier-changed-bank-details-what-to-check.md)
+**Read first:** [Factory audit checklist: how to score a supplier](guides/factory-audit-checklist-how-to-score-a-supplier.md) · [Factory or trading company? How to tell](guides/is-my-taiwan-supplier-a-factory-or-a-trading-company.md) · [Supplier changed its bank details: what to check](guides/taiwan-supplier-changed-bank-details-what-to-check.md)
 
 <!-- auto -->
 ## Numbers you can quote
