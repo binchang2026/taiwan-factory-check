@@ -6,6 +6,8 @@ Inspect later and a problem has nowhere to go. You ship it as it is, or you wait
 
 ## Count back from the last ship date
 
+[Put in your own dates](https://binchang2026.github.io/sheet-vs-floor/taiwan-lunar-new-year-2027-factory-closing.html): order date, working days to make it, working days to fix a bad lot.
+
 | If fixing would take | Inspect on or before |
 |---|---|
 | 3 working days | Wednesday 27 January |

@@ -8,6 +8,8 @@ These are the public holidays. A factory can close earlier or open later. Ask yo
 
 ## Ordering now? Count back from 3 February
 
+**[Put in your order date and lead time](https://binchang2026.github.io/sheet-vs-floor/taiwan-lunar-new-year-2027-factory-closing.html)**: it gives the finish date, the last day to order and a message to send your factory. Free, no account.
+
 | The factory needs | Order by, to finish before the holiday |
 |---|---|
 | 10 working days | Wednesday 20 January |
