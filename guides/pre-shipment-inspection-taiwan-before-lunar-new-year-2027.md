@@ -1,4 +1,4 @@
-# Pre-shipment inspection in Taiwan before Lunar New Year 2027: inspect by 25 January
+# Pre-shipment inspection in Taiwan before Chinese New Year 2027: inspect by 25 January
 
 **The last working day in Taiwan is Wednesday 3 February 2027. If your goods must ship before the holiday, have them inspected by Monday 25 January.** That leaves five working days to fix what is wrong and one day to check again.
 

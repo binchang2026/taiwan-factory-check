@@ -1,6 +1,6 @@
-# When do Taiwan factories close in 2027? Lunar New Year and every other holiday
+# When do Taiwan factories close in 2027? Chinese New Year and every other holiday
 
-**Lunar New Year in Taiwan: Thursday 4 February to Wednesday 10 February 2027.** The last working day is Wednesday 3 February. Work starts again on Thursday 11 February.
+**Lunar New Year (Chinese New Year) in Taiwan: Thursday 4 February to Wednesday 10 February 2027.** The last working day is Wednesday 3 February. Work starts again on Thursday 11 February.
 
 Taiwan is not on China's calendar. China's official holiday is 5 to 13 February, with 14 February a working Sunday. Many shipping guides give one date for both, so ask which country it is for.
 
